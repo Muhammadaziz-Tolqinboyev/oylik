@@ -1,0 +1,13 @@
+.lego-link {
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  display: inline-block;
+  padding-block: 15px;
+  padding-inline: 20px;
+  font-weight: 600;
+  color: #fff;
+  background-color: #008b8b;
+  border-radius: 20px;
+  text-align: center;
+}

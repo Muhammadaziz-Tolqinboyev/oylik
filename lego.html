@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lego Mentorlari KPI Tizimi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); /* Reddish gradient for Lego */
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(135, 31, 38, 0.07);
+        }
+        .slider-thumb::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #e11d48; /* Lego Red */
+            cursor: pointer;
+            box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.2);
+        }
+        .active-level {
+            border-color: #e11d48;
+            background-color: #fff1f2;
+        }
+        .active-level .check-icon {
+            display: block;
+        }
+        .check-icon {
+            display: none;
+        }
+    </style>
+    <link rel="stylesheet" href="./main.css">
+</head>
+<body class="min-h-screen p-4 md:p-8 text-gray-800">
+
+  <a class="lego-link" href="./index.html">Asosiy</a>
+
+    <div class="max-w-6xl mx-auto space-y-8">
+        
+        <!-- Header -->
+        <div class="text-center space-y-2 mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900"><i class="fas fa-cubes text-red-600 mr-3"></i>Lego Mentorlari KPI Tizimi</h1>
+            <p class="text-gray-500 text-lg">Lego yo'nalishi o'qituvchilari va Head Mentorlar uchun</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Side: Inputs & Calculator -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <!-- Baza Ma'lumot -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-red-500">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-lg font-semibold text-gray-700"><i class="fas fa-coins text-yellow-500 mr-2"></i>Hisoblash Asosi (Baza)</h2>
+                        <span class="bg-red-100 text-red-700 py-1 px-3 rounded-full text-sm font-bold">Lego Kursi</span>
+                    </div>
+                    <div class="flex items-end gap-2">
+                        <span class="text-4xl font-bold text-gray-900">600,000</span>
+                        <span class="text-gray-500 mb-2">so'm</span>
+                    </div>
+                    <p class="text-sm text-gray-400 mt-2">Lego kursi narxi va o'qituvchi ulushi hisoblanadigan baza summasi.</p>
+                </div>
+
+                <!-- Daraja Tanlash -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h2 class="text-lg font-semibold text-gray-700 mb-4"><i class="fas fa-layer-group text-red-500 mr-2"></i>O'qituvchi Darajasi</h2>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="levelContainer">
+                        <!-- JS will populate this -->
+                    </div>
+                </div>
+
+                <!-- O'quvchilar Soni Slider -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-lg font-semibold text-gray-700"><i class="fas fa-users text-green-500 mr-2"></i>O'quvchilar Soni</h2>
+                        <span class="text-3xl font-bold text-red-600" id="studentCountDisplay">8</span>
+                    </div>
+                    
+                    <input type="range" min="1" max="25" value="8" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider-thumb" id="studentSlider">
+                    <div class="flex justify-between text-xs text-gray-400 mt-2">
+                        <span>1 ta</span>
+                        <span>12 ta</span>
+                        <span>25 ta</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Results -->
+            <div class="lg:col-span-5">
+                <div class="glass-card rounded-2xl p-8 sticky top-8 h-full flex flex-col justify-center bg-gradient-to-b from-white to-red-50 border-red-100">
+                    <div class="text-center mb-8">
+                        <h3 class="text-gray-500 font-medium uppercase tracking-wider text-sm mb-1">Taxminiy Oylik Maosh</h3>
+                        <div class="flex items-center justify-center gap-2">
+                            <span class="text-5xl md:text-6xl font-extrabold text-red-600" id="totalSalary">0</span>
+                            <span class="text-xl text-gray-400 font-medium mt-4">so'm</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 border-t border-gray-200 pt-6">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-gray-500">Tanlangan Daraja:</span>
+                            <span class="font-bold text-gray-800" id="resultLevelName">-</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-gray-500">Foiz Ulushi:</span>
+                            <span class="font-bold text-red-600 bg-red-50 px-2 py-1 rounded" id="resultPercentage">-</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-gray-500">1 O'quvchi uchun:</span>
+                            <span class="font-bold text-green-600" id="resultPerStudent">-</span>
+                        </div>
+                         <div class="flex justify-between items-center text-sm">
+                            <span class="text-gray-500">Jami O'quvchilar:</span>
+                            <span class="font-bold text-gray-800" id="resultCount">-</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 p-4 bg-yellow-50 rounded-xl border border-yellow-100">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-lightbulb text-yellow-500 mt-1"></i>
+                            <p class="text-sm text-yellow-700 leading-relaxed">
+                                <span class="font-bold">Maslahat:</span> Keyingi darajaga o'tsangiz, har bir o'quvchi uchun to'lov <span id="nextLevelDiff" class="font-bold">...</span> so'mga oshadi!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reference Table Section -->
+        <div class="glass-card rounded-2xl p-6 overflow-hidden mt-8">
+            <h2 class="text-xl font-bold text-gray-800 mb-6 px-2">To'liq Jadval (5-16 o'quvchi)</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="text-xs text-gray-500 uppercase bg-gray-50 border-b">
+                        <tr>
+                            <th class="px-4 py-4 font-medium sticky left-0 bg-gray-50">O'quvchi</th>
+                            <th class="px-4 py-4 font-bold text-blue-600 whitespace-nowrap">1-Daraja (18%)<div class="text-xs font-normal text-gray-400">108k / bola</div></th>
+                            <th class="px-4 py-4 font-bold text-indigo-600 whitespace-nowrap">2-Daraja (20%)<div class="text-xs font-normal text-gray-400">120k / bola</div></th>
+                            <th class="px-4 py-4 font-bold text-purple-600 whitespace-nowrap">3-Daraja (22%)<div class="text-xs font-normal text-gray-400">132k / bola</div></th>
+                            <th class="px-4 py-4 font-bold text-pink-600 whitespace-nowrap">4-Daraja (25%)<div class="text-xs font-normal text-gray-400">150k / bola</div></th>
+                            <th class="px-4 py-4 font-bold text-orange-600 whitespace-nowrap bg-orange-50 border-l border-orange-100">Head Mentor (26.5%)<div class="text-xs font-normal text-gray-400">159k / bola</div></th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100" id="salaryTableBody">
+                        <!-- JS renders table here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Data & Constants
+        const BASE_AMOUNT = 600000; // LEGO UCHUN 600,000 so'm
+        const levels = [
+            { id: 1, name: "1-Daraja (Junior)", percent: 18, desc: "Yangi ishga kirganlar" },
+            { id: 2, name: "2-Daraja (Middle)", percent: 20, desc: "Tajribali o'qituvchilar" },
+            { id: 3, name: "3-Daraja (Senior)", percent: 22, desc: "Natija ko'rsatganlar" },
+            { id: 4, name: "4-Daraja (Expert)", percent: 25, desc: "Eng yuqori toifa" },
+            { id: 5, name: "Head Mentor", percent: 26.5, desc: "Katta Mentorlar (Max)", isSpecial: true }
+        ];
+
+        let currentLevelIndex = 0;
+        let studentCount = 8;
+
+        // DOM Elements
+        const levelContainer = document.getElementById('levelContainer');
+        const slider = document.getElementById('studentSlider');
+        const countDisplay = document.getElementById('studentCountDisplay');
+        
+        // Result DOMs
+        const totalSalaryEl = document.getElementById('totalSalary');
+        const resLevelName = document.getElementById('resultLevelName');
+        const resPercent = document.getElementById('resultPercentage');
+        const resPerStudent = document.getElementById('resultPerStudent');
+        const resCount = document.getElementById('resultCount');
+        const nextLevelDiffEl = document.getElementById('nextLevelDiff');
+        const tableBody = document.getElementById('salaryTableBody');
+
+        // Helper: Format Currency
+        const formatMoney = (num) => {
+            return new Intl.NumberFormat('uz-UZ').format(Math.round(num));
+        };
+
+        // Initialize Level Buttons
+        function renderLevels() {
+            levelContainer.innerHTML = '';
+            levels.forEach((lvl, index) => {
+                const perStudent = BASE_AMOUNT * (lvl.percent / 100);
+                const isActive = index === currentLevelIndex;
+                
+                // Max level special styling
+                const isSpecial = lvl.isSpecial ? "sm:col-span-2 bg-orange-50 hover:bg-orange-100 border-orange-200" : "bg-white hover:bg-red-50 border-gray-200";
+                const activeClass = isActive 
+                    ? (lvl.isSpecial ? 'active-level border-orange-500 bg-orange-100 ring-2 ring-orange-200' : 'active-level border-red-600 shadow-sm')
+                    : isSpecial;
+
+                const btn = document.createElement('div');
+                btn.className = `cursor-pointer border-2 rounded-xl p-4 transition-all duration-200 relative ${activeClass}`;
+                btn.onclick = () => {
+                    currentLevelIndex = index;
+                    renderLevels(); // Re-render to update styling
+                    calculate();
+                };
+
+                // Icon color based on type
+                const percentColor = lvl.isSpecial ? "text-orange-600" : "text-red-600";
+                const checkBg = lvl.isSpecial ? "bg-orange-600" : "bg-red-600";
+
+                btn.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <div class="font-bold text-gray-800 flex items-center gap-2">
+                                ${lvl.name}
+                                ${lvl.isSpecial ? '<i class="fas fa-crown text-orange-500 text-sm"></i>' : ''}
+                            </div>
+                            <div class="text-xs text-gray-500 mt-1">${lvl.desc}</div>
+                        </div>
+                        <span class="text-lg font-bold ${percentColor}">${lvl.percent}%</span>
+                    </div>
+                    <div class="mt-3 pt-3 border-t ${lvl.isSpecial ? 'border-orange-200' : 'border-gray-100'} flex justify-between items-center">
+                        <span class="text-xs text-gray-400">Bir bola uchun:</span>
+                        <span class="text-sm font-bold text-gray-700">${formatMoney(perStudent)} so'm</span>
+                    </div>
+                    <div class="check-icon absolute -top-2 -right-2 ${checkBg} text-white rounded-full w-6 h-6 flex items-center justify-center shadow-md">
+                        <i class="fas fa-check text-xs"></i>
+                    </div>
+                `;
+                levelContainer.appendChild(btn);
+            });
+        }
+
+        // Calculation Logic
+        function calculate() {
+            const level = levels[currentLevelIndex];
+            const perStudent = BASE_AMOUNT * (level.percent / 100);
+            const total = perStudent * studentCount;
+
+            // Update UI
+            countDisplay.innerText = studentCount;
+            totalSalaryEl.innerText = formatMoney(total);
+            
+            resLevelName.innerText = level.name;
+            resPercent.innerText = level.percent + "%";
+            resPerStudent.innerText = formatMoney(perStudent) + " so'm";
+            resCount.innerText = studentCount + " ta";
+
+            // Next level advice
+            if (currentLevelIndex < levels.length - 1) {
+                const nextLvl = levels[currentLevelIndex + 1];
+                const nextPerStudent = BASE_AMOUNT * (nextLvl.percent / 100);
+                const diff = nextPerStudent - perStudent;
+                nextLevelDiffEl.innerText = formatMoney(diff);
+                nextLevelDiffEl.parentElement.parentElement.parentElement.style.display = 'block';
+            } else {
+                nextLevelDiffEl.parentElement.parentElement.parentElement.style.display = 'none';
+            }
+        }
+
+        // Render Static Table
+        function renderTable() {
+            tableBody.innerHTML = '';
+            for (let i = 5; i <= 16; i++) {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-red-50 transition-colors " + (i === 8 ? "bg-yellow-50 font-semibold" : "");
+                
+                let rowHtml = `<td class="px-4 py-4 text-gray-900 sticky left-0 ${i === 8 ? 'bg-yellow-50' : 'bg-white'}">${i}</td>`;
+                
+                levels.forEach(lvl => {
+                    const perStudent = BASE_AMOUNT * (lvl.percent / 100);
+                    const total = perStudent * i;
+                    
+                    // Special styling for Head Mentor column in table
+                    const cellClass = lvl.isSpecial 
+                        ? (i === 8 ? "bg-orange-100 text-orange-900 font-bold" : "bg-orange-50 text-gray-800") 
+                        : "text-gray-700";
+
+                    rowHtml += `<td class="px-4 py-4 ${cellClass}">${formatMoney(total)}</td>`;
+                });
+
+                tr.innerHTML = rowHtml;
+                tableBody.appendChild(tr);
+            }
+        }
+
+        // Event Listeners
+        slider.addEventListener('input', (e) => {
+            studentCount = parseInt(e.target.value);
+            calculate();
+        });
+
+        // Init
+        renderLevels();
+        renderTable();
+        calculate();
+
+    </script>
+</body>
+</html>
